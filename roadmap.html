@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALMAR — Roadmap de Desarrollo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --coral:  #E8775A;
+            --navy:   #0a192f;
+            --mid:    #112240;
+            --card:   #1a2e4a;
+            --text:   #e0e0e0;
+            --muted:  #8892a4;
+            --green:  #4ade80;
+            --yellow: #fbbf24;
+            --blue:   #60a5fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--navy);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 4rem;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--mid);
+            border-bottom: 2px solid var(--coral);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #fff;
+        }
+        .logo span { color: var(--coral); }
+        .subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 0.1rem; letter-spacing: 1px; }
+
+        /* PROGRESS BAR */
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .progress-label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+        .progress-track {
+            width: 180px;
+            height: 8px;
+            background: rgba(255,255,255,.12);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--coral);
+            border-radius: 99px;
+            transition: width .5s ease;
+        }
+        .progress-pct {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--coral);
+            min-width: 40px;
+        }
+
+        /* PHASE TABS */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem 0;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.15);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .tab:hover { border-color: var(--coral); color: var(--coral); }
+        .tab.active { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 600; }
+
+        /* MAIN */
+        main { padding: 1.5rem 2rem; max-width: 900px; }
+
+        /* PHASE SECTION */
+        .phase { display: none; }
+        .phase.visible { display: block; }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .phase-tag {
+            background: var(--coral);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 99px;
+        }
+        .phase-title { font-size: 1.2rem; font-weight: 700; }
+        .phase-status {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .phase-status span { color: var(--green); font-weight: 600; }
+
+        /* DAY CARD */
+        .day-card {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.07);
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            transition: border-color .2s;
+        }
+        .day-card:hover { border-color: rgba(232,119,90,.3); }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 1.4rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .day-num {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--coral);
+            min-width: 48px;
+        }
+        .day-title { font-size: 0.95rem; font-weight: 600; flex: 1; }
+        .day-pills { display: flex; gap: 0.5rem; align-items: center; }
+        .pill {
+            font-size: 0.72rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 99px;
+            font-weight: 600;
+        }
+        .pill.done     { background: rgba(74,222,128,.15); color: var(--green); }
+        .pill.pending  { background: rgba(251,191,36,.12); color: var(--yellow); }
+        .pill.blocked  { background: rgba(248,113,113,.12); color: #f87171; }
+        .pill.inprog   { background: rgba(96,165,250,.12); color: var(--blue); }
+        .chevron { color: var(--muted); font-size: 0.9rem; transition: transform .3s; }
+        .day-card.open .chevron { transform: rotate(180deg); }
+
+        /* TASK LIST */
+        .task-list {
+            display: none;
+            padding: 0 1.4rem 1.2rem;
+            border-top: 1px solid rgba(255,255,255,.06);
+        }
+        .day-card.open .task-list { display: block; }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,.05);
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+        .task-item:last-child { border-bottom: none; }
+        .task-item:hover { opacity: .85; }
+
+        .task-cb {
+            width: 20px; height: 20px;
+            min-width: 20px;
+            border: 2px solid rgba(255,255,255,.25);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+            transition: all .2s;
+            font-size: 0.75rem;
+        }
+        .task-item.checked .task-cb {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+        .task-item.blocked .task-cb {
+            border-color: #f87171;
+        }
+        .task-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            flex: 1;
+        }
+        .task-item.checked .task-text {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+        .task-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.2rem;
+            font-style: italic;
+        }
+        .task-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+        .badge-inprog  { background: rgba(96,165,250,.15);  color: var(--blue); }
+        .badge-blocker { background: rgba(248,113,113,.15); color: #f87171; }
+        .badge-pending { background: rgba(251,191,36,.1);   color: var(--yellow); }
+
+        /* INSTAGRAM SECTION */
+        .ig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .ig-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            border: 1px solid rgba(255,255,255,.07);
+        }
+        .ig-card h4 {
+            font-size: 0.85rem;
+            color: var(--coral);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+        .ig-card ul { list-style: none; }
+        .ig-card li {
+            font-size: 0.88rem;
+            color: var(--text);
+            padding: 0.35rem 0;
+            border-bottom: 1px solid rgba(255,255,255,.05);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .ig-card li:last-child { border-bottom: none; }
+        .ig-card li::before { content: '→'; color: var(--coral); flex-shrink: 0; }
+
+        /* RESET BTN */
+        .btn-reset {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.15);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 0.45rem 1rem;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .btn-reset:hover { border-color: #f87171; color: #f87171; }
+
+        /* STATUS LEGEND */
+        .legend {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0 2rem;
+            margin-bottom: 1rem;
+        }
+        .legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); }
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        @media (max-width: 600px) {
+            main, .tabs, .legend { padding-left: 1rem; padding-right: 1rem; }
+            header { padding: 1rem; }
+            .ig-grid { grid-template-columns: 1fr; }
+            .progress-track { width: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div>
+        <div class="logo">ALM<span>AR</span></div>
+        <div class="subtitle">ROADMAP DE DESARROLLO · 2025–2026</div>
+    </div>
+    <div class="progress-wrap">
+        <span class="progress-label">Progreso general</span>
+        <div class="progress-track"><div class="progress-fill" id="globalFill" style="width:0%"></div></div>
+        <span class="progress-pct" id="globalPct">0%</span>
+        <button class="btn-reset" onclick="resetAll()">Reiniciar</button>
+    </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+    <button class="tab active" onclick="showPhase('fase1', this)">Fase 1 — Tienda</button>
+    <button class="tab" onclick="showPhase('fase2', this)">Fase 2 — Producto real</button>
+    <button class="tab" onclick="showPhase('fase3', this)">Fase 3 — Publicación</button>
+    <button class="tab" onclick="showPhase('fase4', this)">Fase 4 — Crecimiento</button>
+    <button class="tab" onclick="showPhase('ig', this)">Instagram</button>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Completado</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div> En progreso</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div> Pendiente</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div> Bloqueado</div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     FASE 1 — TIENDA BASE
+══════════════════════════════════════════ -->
+<div class="phase visible" id="fase1">
+
+    <div class="phase-header">
+        <span class="phase-tag">Fase 1</span>
+        <span class="phase-title">Infraestructura y tienda base</span>
+        <span class="phase-status" id="status-fase1"></span>
+    </div>
+
+    <!-- DÍA 1 -->
+    <div class="day-card open" id="card-dia1">
+        <div class="day-header" onclick="toggleCard('dia1')">
+            <span class="day-num">Día 1</span>
+            <span class="day-title">Seguridad y datos reales</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-dia1"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-dia1">
+
+            <div class="task-item checked" data-id="t1">
+                <div class="task-cb">✓</div>
+                <div>
+                    <div class="task-text">Tienda principal <code>index.html</code> funcional</div>
+                </div>
+            </div>
+            <div class="task-item checked" data-id="t2">
+                <div class="task-cb">✓</div>
+                <div>
+                    <div class="task-text">Checkout <code>checkout.html</code> con formulario validado</div>
+                </div>
+            </div>
+            <div class="task-item checked" data-id="t3">
+                <div class="task-cb">✓</div>
+                <div>
+                    <div class="task-text">Integración Firebase / Firestore — pedidos en base de datos</div>
+                </div>
+            </div>
+            <div class="task-item checked" data-id="t4">
+                <div class="task-cb">✓</div>
+                <div>
+                    <div class="task-text">Integración WhatsApp Business — mensaje automático al finalizar compra</div>
+                </div>
+            </div>
+            <div class="task-item checked" data-id="t5">
+                <div class="task-cb">✓</div>
+                <div>
+                    <div class="task-text">Panel de administración <code>admin.html</code> con pedidos en tiempo real</div>
+                </div>
+            </div>
+            <div class="task-item" data-id="t6">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Reemplazar número de WhatsApp de prueba por el definitivo de ALMAR</div>
+                    <div class="task-note">checkout.html línea 588 · admin.html línea buildWALink</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t7">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Cambiar contraseña del panel admin</div>
+                    <div class="task-note">admin.html · const ADMIN_PWD = 'almar2025'</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t8">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Actualizar reglas de Firestore antes del 26 de marzo de 2026</div>
+                    <div class="task-note">Firebase Console → Firestore → Reglas — restringir solo escritura en "pedidos"</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FASE 2 — PRODUCTO REAL
+══════════════════════════════════════════ -->
+<div class="phase" id="fase2">
+
+    <div class="phase-header">
+        <span class="phase-tag">Fase 2</span>
+        <span class="phase-title">Fotografía y productos reales</span>
+        <span class="phase-status" id="status-fase2"></span>
+    </div>
+
+    <!-- DÍA 2 -->
+    <div class="day-card open" id="card-dia2">
+        <div class="day-header" onclick="toggleCard('dia2')">
+            <span class="day-num">Día 2</span>
+            <span class="day-title">Imágenes y catálogo real</span>
+            <div class="day-pills">
+                <span class="pill inprog" id="pill-dia2"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-dia2">
+
+            <div class="task-item" data-id="t9">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Validar fotografías de producto con Antigravity</div>
+                    <div class="task-note">En proceso — pendiente aprobación de imágenes finales</div>
+                </div>
+                <span class="task-badge badge-inprog">En progreso</span>
+            </div>
+            <div class="task-item" data-id="t10">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Reemplazar fotos placeholder por fotos reales de producto</div>
+                    <div class="task-note">assets/shirt_coral.png · shirt_navy.png · shirt_tropical.png · shirt_white.png · hero.png</div>
+                </div>
+                <span class="task-badge badge-blocker">Bloqueado — espera fotos</span>
+            </div>
+            <div class="task-item" data-id="t11">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Actualizar nombres, descripciones y precios reales de cada producto</div>
+                    <div class="task-note">index.html — array de productos</div>
+                </div>
+                <span class="task-badge badge-blocker">Bloqueado — espera fotos</span>
+            </div>
+            <div class="task-item" data-id="t12">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Agregar productos adicionales al catálogo si los hay</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t13">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Reemplazar hero banner con foto real de marca</div>
+                    <div class="task-note">assets/hero.png · hero_local.png</div>
+                </div>
+                <span class="task-badge badge-blocker">Bloqueado — espera fotos</span>
+            </div>
+            <div class="task-item" data-id="t14">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Agregar galería de fotos por producto (actualmente solo 1 imagen)</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DÍA 3 -->
+    <div class="day-card" id="card-dia3">
+        <div class="day-header" onclick="toggleCard('dia3')">
+            <span class="day-num">Día 3</span>
+            <span class="day-title">Identidad visual</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-dia3"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-dia3">
+
+            <div class="task-item" data-id="t15">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Definir y aplicar paleta de colores definitiva de ALMAR</div>
+                    <div class="task-note">index.html · :root CSS variables</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t16">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Agregar logo oficial en el header</div>
+                    <div class="task-note">Actualmente es solo texto — se puede reemplazar por imagen SVG/PNG</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t17">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Agregar favicon (ícono de pestaña del navegador)</div>
+                    <div class="task-note">favicon.ico en raíz del proyecto</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t18">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Confirmar tipografía de marca</div>
+                    <div class="task-note">Actualmente Montserrat — ¿es la fuente oficial de ALMAR?</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t19">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Sección "Sobre nosotros" — historia y valores de la marca</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t20">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Política de envíos y devoluciones visible en la tienda</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t21">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Tallas disponibles — revisar si hay variaciones o tallas únicas</div>
+                    <div class="task-note">Actualmente XS · S · M · L · XL</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FASE 3 — PUBLICACIÓN
+══════════════════════════════════════════ -->
+<div class="phase" id="fase3">
+
+    <div class="phase-header">
+        <span class="phase-tag">Fase 3</span>
+        <span class="phase-title">Pagos y publicación en producción</span>
+        <span class="phase-status" id="status-fase3"></span>
+    </div>
+
+    <!-- DÍA 4 -->
+    <div class="day-card open" id="card-dia4">
+        <div class="day-header" onclick="toggleCard('dia4')">
+            <span class="day-num">Día 4</span>
+            <span class="day-title">Pasarela de pago</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-dia4"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-dia4">
+
+            <div class="task-item" data-id="t22">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Definir flujo de pago — ¿online (Wompi/MercadoPago) o contraentrega vía WhatsApp?</div>
+                </div>
+                <span class="task-badge badge-pending">Decisión pendiente</span>
+            </div>
+            <div class="task-item" data-id="t23">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Crear cuenta en Wompi o MercadoPago Colombia</div>
+                    <div class="task-note">Requiere RUT o NIT del negocio</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t24">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Re-integrar pasarela de pago en checkout.html</div>
+                </div>
+                <span class="task-badge badge-blocker">Bloqueado — espera cuenta</span>
+            </div>
+            <div class="task-item" data-id="t25">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Prueba de pago real en modo sandbox</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DÍA 5 -->
+    <div class="day-card" id="card-dia5">
+        <div class="day-header" onclick="toggleCard('dia5')">
+            <span class="day-num">Día 5</span>
+            <span class="day-title">Hosting y dominio</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-dia5"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-dia5">
+
+            <div class="task-item" data-id="t26">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Elegir hosting — Netlify (recomendado, gratis) o Vercel</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t27">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Registrar dominio propio — sugerido: almar.com.co</div>
+                    <div class="task-note">Registrar en GoDaddy, Namecheap o .com.co directamente</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t28">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Subir archivos del proyecto al hosting</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t29">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Conectar dominio al hosting (configurar DNS)</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t30">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Actualizar reglas de Firestore con el dominio de producción</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t31">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Prueba final de extremo a extremo en producción</div>
+                    <div class="task-note">Flujo completo: producto → carrito → checkout → Firebase → WhatsApp → admin</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FASE 4 — CRECIMIENTO
+══════════════════════════════════════════ -->
+<div class="phase" id="fase4">
+
+    <div class="phase-header">
+        <span class="phase-tag">Fase 4</span>
+        <span class="phase-title">Analytics, SEO y notificaciones</span>
+        <span class="phase-status" id="status-fase4"></span>
+    </div>
+
+    <div class="day-card open" id="card-dia6">
+        <div class="day-header" onclick="toggleCard('dia6')">
+            <span class="day-num">Día 6</span>
+            <span class="day-title">Medición y visibilidad</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-dia6"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-dia6">
+
+            <div class="task-item" data-id="t32">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Instalar Google Analytics 4 en index.html y checkout.html</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t33">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Instalar Meta Pixel (Facebook/Instagram Ads)</div>
+                    <div class="task-note">Necesario para hacer publicidad en Meta</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t34">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">SEO — mejorar metaetiquetas y Open Graph (imagen al compartir en redes)</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t35">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Agregar alt text real a todas las imágenes de producto</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t36">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Notificación automática por email al cliente cuando el pedido se confirma</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t37">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Sección de reseñas de clientes en la tienda</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="t38">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Activar Instagram Shopping — vincular catálogo a la cuenta de IG</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INSTAGRAM
+══════════════════════════════════════════ -->
+<div class="phase" id="ig">
+
+    <div class="phase-header">
+        <span class="phase-tag">Instagram</span>
+        <span class="phase-title">Creación y estrategia de cuenta</span>
+        <span class="phase-status" id="status-ig"></span>
+    </div>
+
+    <!-- Setup -->
+    <div class="day-card open" id="card-ig1">
+        <div class="day-header" onclick="toggleCard('ig1')">
+            <span class="day-num">Setup</span>
+            <span class="day-title">Crear y configurar la cuenta</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-ig1"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-ig1">
+
+            <div class="task-item" data-id="ig1">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Crear cuenta con el correo oficial de ALMAR (no personal)</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="ig2">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Cambiar a Cuenta Profesional → categoría Ropa / Indumentaria</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="ig3">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Definir nombre de usuario disponible</div>
+                    <div class="task-note">Opciones sugeridas: @almar.co · @almarstore · @almarbeachwear</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="ig4">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Escribir bio de 160 caracteres con propuesta de valor y link</div>
+                    <div class="task-note">Beachwear premium hecho en Colombia 🌊 · Lino · Estampados tropicales · Link a tienda</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="ig5">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Subir foto de perfil — logo oficial de ALMAR</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="ig6">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Agregar link en bio — URL de la tienda o Linktree</div>
+                </div>
+                <span class="task-badge badge-blocker">Bloqueado — espera dominio</span>
+            </div>
+            <div class="task-item" data-id="ig7">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Crear 9 posts iniciales antes del primer día de publicación</div>
+                    <div class="task-note">El perfil debe verse completo al lanzar — nunca lanzar con menos de 9 posts</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="day-card" id="card-ig2">
+        <div class="day-header" onclick="toggleCard('ig2')">
+            <span class="day-num">Contenido</span>
+            <span class="day-title">Plan de publicación semanal</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-ig2"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-ig2">
+
+            <div class="task-item" data-id="ig8">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Fotos de producto en playa o piscina — 3 veces por semana</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig9">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Reels de 15–30 segundos (unboxing, look del día, cómo combinar) — 2 por semana</div>
+                    <div class="task-note">Instagram prioriza Reels en el algoritmo — mayor alcance</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig10">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Stories con encuesta semanal (¿qué color prefieres?, ¿a qué playa irías?)</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig11">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Stories de "nuevo pedido enviado" — prueba social cada venta</div>
+                    <div class="task-note">Sin mostrar datos personales del cliente</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig12">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Behind the scenes — cómo se hace la ropa, proceso, materiales</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig13">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">UGC — repostear fotos de clientes usando ALMAR con crédito</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Visibilidad -->
+    <div class="day-card" id="card-ig3">
+        <div class="day-header" onclick="toggleCard('ig3')">
+            <span class="day-num">Alcance</span>
+            <span class="day-title">Estrategia de visibilidad</span>
+            <div class="day-pills">
+                <span class="pill pending" id="pill-ig3"></span>
+            </div>
+            <span class="chevron">▾</span>
+        </div>
+        <div class="task-list" id="list-ig3">
+
+            <div class="task-item" data-id="ig14">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Definir set de hashtags — mezcla de marca, nicho y localidad</div>
+                    <div class="task-note">#almar #almarbeachwear · #beachwear #ropaplaya · #modacolombia #medellinstyle</div>
+                </div>
+                <span class="task-badge badge-pending">Pendiente</span>
+            </div>
+            <div class="task-item" data-id="ig15">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Etiquetar ubicación en cada post (ciudad o playa donde se fotografía)</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig16">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Responder todos los comentarios en las primeras 2 horas de cada post</div>
+                    <div class="task-note">El algoritmo de IG premia la interacción temprana — aumenta alcance</div>
+                </div>
+                <span class="task-badge badge-pending">Recurrente</span>
+            </div>
+            <div class="task-item" data-id="ig17">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Contactar 3 nano-influencers locales (5k–20k seguidores) para colaboración</div>
+                    <div class="task-note">Ofrecer producto a cambio de contenido — costo bajo, audiencia fiel</div>
+                </div>
+                <span class="task-badge badge-pending">Semana 2</span>
+            </div>
+            <div class="task-item" data-id="ig18">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Organizar primer Giveaway — "Síguenos + etiqueta 2 amigos = gana una camisa"</div>
+                </div>
+                <span class="task-badge badge-pending">Semana 3–4</span>
+            </div>
+            <div class="task-item" data-id="ig19">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Activar Instagram Shopping para compras directas desde la app</div>
+                    <div class="task-note">Requiere cuenta de Facebook Business y catálogo de productos aprobado</div>
+                </div>
+                <span class="task-badge badge-pending">Mes 2</span>
+            </div>
+            <div class="task-item" data-id="ig20">
+                <div class="task-cb"></div>
+                <div>
+                    <div class="task-text">Primera pauta pagada — comenzar con $50.000–$100.000 COP para medir resultados</div>
+                    <div class="task-note">Segmentar: Colombia · 18–35 años · intereses playa, moda, viajes</div>
+                </div>
+                <span class="task-badge badge-pending">Mes 2</span>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</main>
+
+<script>
+    // ── STORAGE KEY ──
+    const KEY = 'almar_roadmap_v1';
+
+    // ── LOAD STATE ──
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+    // ── TOGGLE TASK ──
+    document.querySelectorAll('.task-item').forEach(item => {
+        const id = item.dataset.id;
+        if (saved[id]) item.classList.add('checked');
+        item.addEventListener('click', () => {
+            item.classList.toggle('checked');
+            saved[item.dataset.id] = item.classList.contains('checked');
+            localStorage.setItem(KEY, JSON.stringify(saved));
+            updateAll();
+        });
+    });
+
+    // ── TOGGLE CARD ──
+    window.toggleCard = function(id) {
+        const card = document.getElementById('card-' + id);
+        card.classList.toggle('open');
+    };
+
+    // ── SHOW PHASE ──
+    window.showPhase = function(id, btn) {
+        document.querySelectorAll('.phase').forEach(p => p.classList.remove('visible'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('visible');
+        btn.classList.add('active');
+    };
+
+    // ── UPDATE STATS ──
+    function updateAll() {
+        // Global progress
+        const all     = document.querySelectorAll('.task-item');
+        const checked = document.querySelectorAll('.task-item.checked');
+        const pct     = all.length ? Math.round(checked.length / all.length * 100) : 0;
+        document.getElementById('globalFill').style.width = pct + '%';
+        document.getElementById('globalPct').innerText    = pct + '%';
+
+        // Per-phase / per-day pills
+        const phases = {
+            'fase1': ['dia1'],
+            'fase2': ['dia2','dia3'],
+            'fase3': ['dia4','dia5'],
+            'fase4': ['dia6'],
+            'ig':    ['ig1','ig2','ig3']
+        };
+
+        Object.entries(phases).forEach(([phase, days]) => {
+            let phTotal = 0, phDone = 0;
+            days.forEach(day => {
+                const list    = document.getElementById('list-' + day);
+                if (!list) return;
+                const items   = list.querySelectorAll('.task-item');
+                const done    = list.querySelectorAll('.task-item.checked');
+                const pill    = document.getElementById('pill-' + day);
+                phTotal += items.length;
+                phDone  += done.length;
+                if (pill) {
+                    pill.className = 'pill';
+                    if (done.length === 0)           { pill.classList.add('pending');  pill.innerText = `0/${items.length}`; }
+                    else if (done.length === items.length) { pill.classList.add('done');    pill.innerText = `✓ ${items.length}/${items.length}`; }
+                    else                             { pill.classList.add('inprog');   pill.innerText = `${done.length}/${items.length}`; }
+                }
+            });
+            const st = document.getElementById('status-' + phase);
+            if (st) st.innerHTML = `<span>${phDone}</span> / ${phTotal} completados`;
+        });
+    }
+
+    // ── RESET ──
+    window.resetAll = function() {
+        if (!confirm('¿Resetear todo el progreso?')) return;
+        localStorage.removeItem(KEY);
+        document.querySelectorAll('.task-item').forEach(i => i.classList.remove('checked'));
+        updateAll();
+    };
+
+    // Init
+    updateAll();
+</script>
+</body>
+</html>

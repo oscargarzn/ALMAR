@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALMAR | Del mar, para ti</title>
+    <meta name="description"
+        content="Beachwear colombiano de personalización total. Del Pacífico y el Caribe, hecho para ti.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- UI/UX Pro Max — Design System: Liquid Glass + Cormorant/Montserrat (luxury fashion) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── UI/UX PRO MAX — DESIGN SYSTEM ALMAR ── */
+        :root {
+            /* Brand */
+            --navy: #0a192f;
+            --white: #ffffff;
+            --coral: #ff7f50;
+            --coral-dark: #e06b3a;
+            --light-blue: #f0f7ff;
+            --text-dark: #1a1a2e;
+            --text-muted: #5e6a78;
+            --text-light: #f8f9fa;
+
+            /* Liquid Glass tokens */
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --glass-shadow: 0 8px 32px rgba(10, 25, 47, 0.12);
+            --glass-blur: blur(20px) saturate(180%);
+
+            /* Spacing & Shape */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+
+            /* Timing — Liquid Glass: 400-600ms smooth curves */
+            --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: all 0.5s var(--ease-luxury);
+            --transition-fast: all 0.25s var(--ease-luxury);
+            --transition-slow: all 0.6s var(--ease-luxury);
+        }
+
+        /* ── RESET ── */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── FOCUS STATES — WCAG 2.1 AA ── */
+        :focus-visible {
+            outline: 2px solid var(--coral);
+            outline-offset: 3px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ── LUXURY TYPOGRAPHY — Cormorant para headings ── */
+        h1, h2, .hero h1, .section-title h2,
+        .about-text h2, .result-info h3,
+        .footer-brand h3, .sunset-vibe h2 {
+            font-family: 'Cormorant', serif;
+        }
+
+        /* ── TRANSITIONS & ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s var(--ease-luxury), transform 0.6s var(--ease-luxury);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glassShimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* ── HEADER — Liquid Glass mejorado ── */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: padding 0.4s var(--ease-luxury),
+                        background 0.4s var(--ease-luxury),
+                        box-shadow 0.4s var(--ease-luxury);
+        }
+
+        header.scrolled {
+            padding: 0.9rem 5%;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 4px 24px rgba(10, 25, 47, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 130px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            transition: transform 0.3s var(--ease-luxury);
+            margin: -35px 0;
+            transform-origin: left center;
+        }
+
+        .logo:hover img {
+            transform: scale(1.04);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--coral);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--navy);
+        }
+
+        /* --- Mobile Menu --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--navy);
+            transition: var(--transition);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--navy);
+            z-index: 1100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.4rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--coral);
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 2rem;
+            right: 5%;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.5), rgba(10, 25, 47, 0.3)), url('assets/hero.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(3.5rem, 10vw, 7.5rem);
+            font-weight: 600;
+            letter-spacing: 14px;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 1s var(--ease-luxury) forwards;
+            text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: fadeIn 1s var(--ease-luxury) forwards 0.4s;
+            opacity: 0;
+        }
+
+        /* --- Sunset Section --- */
+        .sunset-vibe {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)),
+                url('https://images.unsplash.com/photo-1647962431451-d0fdaf1cf21c?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+
+        .sunset-vibe h2 {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 5px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+
+        /* --- Collection --- */
+        .section-title {
+            text-align: center;
+            padding: 8rem 1rem 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 600;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+        }
+
+        .section-title .section-sub {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.8rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            padding: 0 8% 8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(10, 25, 47, 0.06);
+            box-shadow: 0 2px 12px rgba(10, 25, 47, 0.05);
+            transition: transform 0.5s var(--ease-luxury),
+                        box-shadow 0.5s var(--ease-luxury),
+                        border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 24px 48px rgba(10, 25, 47, 0.14);
+            border-color: rgba(255, 127, 80, 0.2);
+        }
+
+        .product-image-container {
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Liquid Glass overlay on hover */
+        .product-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255,255,255,0.08) 0%,
+                rgba(255,255,255,0) 60%
+            );
+            opacity: 0;
+            transition: opacity 0.5s var(--ease-luxury);
+        }
+
+        .product-card:hover .product-image-container::after {
+            opacity: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s var(--ease-luxury);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 1.8rem 1.4rem;
+            text-align: left;
+        }
+
+        .product-info h3 {
+            font-size: 1rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .product-info p {
+            color: var(--coral);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .add-to-cart {
+            margin-top: 1.5rem;
+            width: 100%;
+            padding: 1rem;
+            border: 1.5px solid var(--navy);
+            background: transparent;
+            color: var(--navy);
+            cursor: pointer;
+            transition: background 0.35s var(--ease-luxury),
+                        color 0.35s var(--ease-luxury),
+                        border-color 0.35s var(--ease-luxury),
+                        transform 0.2s var(--ease-luxury);
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .add-to-cart:active {
+            transform: translateY(0);
+        }
+
+        /* --- AI Recommender --- */
+        .recommender-section {
+            background: var(--navy);
+            padding: 8rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .recommender-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .recommender-section h2 {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .recommender-subtitle {
+            font-size: 1rem;
+            opacity: 0.65;
+            letter-spacing: 2px;
+            margin-bottom: 4rem;
+        }
+
+        .question-block {
+            margin-bottom: 3rem;
+        }
+
+        .question-block h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            opacity: 0.85;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 1.2rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+
+        .option-btn:hover {
+            border-color: var(--coral);
+            color: var(--coral);
+        }
+
+        .option-btn.selected {
+            background: var(--coral);
+            border-color: var(--coral);
+            color: white;
+        }
+
+        .discover-btn {
+            margin-top: 2.5rem;
+            padding: 1.2rem 4rem;
+            background: var(--coral);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: var(--transition);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .discover-btn.ready {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .discover-btn.ready:hover {
+            background: #e06b3a;
+        }
+
+        .recommender-result {
+            display: none;
+            margin-top: 4rem;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .recommender-result.active {
+            display: block;
+        }
+
+        .result-card {
+            display: flex;
+            gap: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 3rem;
+            border-radius: 5px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .result-card img {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .result-info h4 {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            opacity: 0.55;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .result-info h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .result-info .result-desc {
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .result-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin: 1.5rem 0;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(255, 127, 80, 0.15);
+            border: 1px solid var(--coral);
+            color: var(--coral);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .retry-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            margin-top: 1.5rem;
+        }
+
+        .retry-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Visual Journey --- */
+        .journey-grid {
+            display: flex;
+            height: 600px;
+            width: 100%;
+        }
+
+        .journey-item {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: flex 0.7s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .journey-item:hover {
+            flex: 2;
+        }
+
+        .journey-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
+            z-index: 1;
+        }
+
+        .journey-item span {
+            position: relative;
+            z-index: 2;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- About Section --- */
+        .about-detailed {
+            padding: 10rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            background-color: var(--light-blue);
+        }
+
+        .about-img-stack {
+            position: relative;
+            height: 600px;
+        }
+
+        .img-large {
+            width: 80%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .img-small {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            height: 50%;
+            object-fit: cover;
+            border: 15px solid var(--light-blue);
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h2 {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 2rem;
+            line-height: 1.15;
+            letter-spacing: 1px;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 6rem 10% 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 2rem;
+            letter-spacing: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links h4 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--coral);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* --- Cart Drawer & Overlay --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1999;
+            display: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 450px;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            padding: 4rem 3rem;
+            transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -10px 0 50px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        /* --- Blog Modal --- */
+        .blog-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-modal.active {
+            display: flex;
+        }
+
+        .blog-content {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .blog-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            z-index: 3001;
+            mix-blend-mode: difference;
+        }
+
+        .blog-hero {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blog-body {
+            padding: 4rem;
+        }
+
+        .blog-body h2 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .blog-body p {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .blog-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .blog-gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 968px) {
+            nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-detailed {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                padding: 5rem 5%;
+            }
+
+            .journey-grid {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .journey-item {
+                height: 300px;
+            }
+
+            .cart-drawer {
+                width: 100%;
+            }
+
+            .result-card {
+                flex-direction: column;
+            }
+
+            .result-card img {
+                width: 100%;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blog-body {
+                padding: 2rem;
+            }
+
+            .blog-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .sunset-vibe h2 {
+                font-size: 1.8rem;
+            }
+
+            .recommender-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* --- Hero CTA --- */
+        .btn-hero {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--coral);
+            border: none;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            border-radius: var(--radius-sm);
+            transition: background 0.35s var(--ease-luxury), transform 0.2s var(--ease-luxury);
+        }
+
+        .btn-hero:hover {
+            background: var(--coral-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- Diseña la Tuya --- */
+        .process-section {
+            padding: 8rem 5%;
+            background: var(--light-blue);
+            text-align: center;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 4rem auto 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .process-steps { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        .process-step {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(10, 25, 47, 0.06);
+            box-shadow: 0 2px 16px rgba(10, 25, 47, 0.04);
+            transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury);
+        }
+
+        .process-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(10, 25, 47, 0.1);
+        }
+
+        .step-number {
+            font-family: 'Cormorant', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--coral);
+            opacity: 0.35;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h3 {
+            font-family: 'Cormorant', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .process-step p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .process-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--coral);
+            font-size: 1.5rem;
+            opacity: 0.4;
+            margin-top: 1rem;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+        }
+
+        .floating-wa:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <a href="#" class="logo">
+            <img src="assets/logo.png" alt="ALMAR">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#catalogo">Coleccion</a></li>
+                <li><a href="#recomendador">Tu Estilo</a></li>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#journey">Costa</a></li>
+                <li><a href="#disena" style="color: var(--coral); font-weight: 700;">Diseña la Tuya</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="cart-icon" onclick="toggleCart()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                </svg>
+            </div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <span class="mobile-nav-close" onclick="toggleMobileMenu()">&times;</span>
+        <a href="#catalogo" onclick="toggleMobileMenu()">Coleccion</a>
+        <a href="#recomendador" onclick="toggleMobileMenu()">Tu Estilo</a>
+        <a href="#about" onclick="toggleMobileMenu()">Nosotros</a>
+        <a href="#journey" onclick="toggleMobileMenu()">Costa</a>
+        <a href="#disena" onclick="toggleMobileMenu()" style="color: var(--coral);">Diseña la Tuya</a>
+    </div>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <h1>ALMAR</h1>
+            <p>Del mar · Para ti · Hecho en Colombia</p>
+            <a href="#catalogo" class="btn-hero">Explorar Colección</a>
+        </section>
+
+        <!-- Catalogo -->
+        <section id="catalogo">
+            <div class="section-title">
+                <span class="section-sub reveal">Colección 2025</span>
+                <h2 class="reveal">Nueva Temporada</h2>
+            </div>
+            <div class="product-grid" id="productList">
+                <!-- JS Inject -->
+            </div>
+        </section>
+
+        <!-- Sunset -->
+        <section class="sunset-vibe">
+            <h2 class="reveal">Atardeceres que inspiran cada puntada.</h2>
+        </section>
+
+        <!-- Diseña la Tuya -->
+        <section id="disena" class="process-section">
+            <div class="section-title" style="padding-top: 0;">
+                <span class="section-sub reveal">Personalización Total</span>
+                <h2 class="reveal">Diseña la Tuya</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step reveal">
+                    <div class="step-number">01</div>
+                    <h3>Elige Modelo</h3>
+                    <p>Selecciona el corte y silueta que mejor te define: abierta, botonera, manga corta o larga.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">02</div>
+                    <h3>Elige Tela y Estampado</h3>
+                    <p>Escoge entre nuestras telas premium y estampados exclusivos, o envíanos tu propia inspiración.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">03</div>
+                    <h3>Pedido Exclusivo</h3>
+                    <p>Tu camisa beachwear se confecciona a mano en Colombia. Una pieza única, hecha solo para ti.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/573103042008?text=Hola,%20quiero%20dise%C3%B1ar%20mi%20camisa%20ALMAR." target="_blank" rel="noopener noreferrer" class="btn-hero reveal">Empezar a Diseñar</a>
+        </section>
+
+        <!-- Guía de Estilo -->
+        <section id="recomendador" class="recommender-section">
+            <div class="recommender-container">
+                <h2 class="reveal">Guía de Estilo ALMAR</h2>
+                <p class="recommender-subtitle reveal">Responde dos preguntas y encontraremos la camisa perfecta para
+                    ti.</p>
+
+                <div id="recommenderQuestions">
+
+                    <div class="question-block reveal">
+                        <h3>1. &iquest;Cual es tu vibe?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-q="1" data-v="relajado" onclick="selectOption(this)">Fresco
+                                y Relajado</button>
+                            <button class="option-btn" data-q="1" data-v="elegante"
+                                onclick="selectOption(this)">Elegante y Sofisticado</button>
+                            <button class="option-btn" data-q="1" data-v="tropical"
+                                onclick="selectOption(this)">Tropical y Festivo</button>
+                            <button class="option-btn" data-q="1" data-v="aventurero"
+                                onclick="selectOption(this)">Aventurero y Activo</button>
+                        </div>
+                    </div>
+
+                    <div class="question-block reveal">
+                        <h3>2. &iquest;Para que ocasion?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-q="2" data-v="playa" onclick="selectOption(this)">Dia de
+                                Playa</button>
+                            <button class="option-btn" data-q="2" data-v="cena" onclick="selectOption(this)">Cena o
+                                Salida Nocturna</button>
+                            <button class="option-btn" data-q="2" data-v="viaje" onclick="selectOption(this)">Viaje o
+                                Turismo</button>
+                            <button class="option-btn" data-q="2" data-v="casual" onclick="selectOption(this)">Casual
+                                Urbano</button>
+                        </div>
+                    </div>
+
+                    <button class="discover-btn" id="discoverBtn" onclick="getRecommendation()">
+                        Descubrir Mi Camisa &rarr;
+                    </button>
+                </div>
+
+                <div class="recommender-result" id="recommenderResult"></div>
+            </div>
+        </section>
+
+        <!-- Journey -->
+        <section id="journey" class="journey-grid">
+            <div class="journey-item reveal" onclick="openBlog('pacifico')"
+                style="background-image: url('https://images.unsplash.com/photo-1615665599408-43a6bf2d2d21?q=80&w=1200&auto=format&fit=crop')">
+                <span>Arenas del Pacifico</span>
+            </div>
+            <div class="journey-item reveal" onclick="openBlog('caribe')"
+                style="background-image: url('https://images.unsplash.com/photo-1514130667032-770bbfe7b7b2?q=80&w=1200&auto=format&fit=crop')">
+                <span>Arenas del Caribe</span>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about-detailed">
+            <div class="about-img-stack reveal">
+                <img src="assets/pacifica.png"
+                    class="img-large" alt="Costa de Colombia">
+                <img src="assets/hero.png" class="img-small" alt="ALMAR Detail">
+            </div>
+            <div class="about-text reveal">
+                <h2>Del mar nacemos. Para ti existimos.</h2>
+                <p>ALMAR nació del Pacífico y el Caribe colombiano — dos costas, un carácter. Creamos camisas beachwear donde tú decides todo: modelo, tela, estampado. Producción local, diseño sin límites.</p>
+                <a href="#sostenibilidad" class="add-to-cart" style="width: auto; padding: 1rem 2rem;">Nuestra
+                    Filosofía</a>
+            </div>
+        </section>
+
+        <!-- Sostenibilidad -->
+        <section id="sostenibilidad" class="about-detailed" style="background-color: var(--white); padding-top: 5rem; padding-bottom: 5rem;">
+            <div class="about-text reveal" style="order: 2;">
+                <h2>Producción Consciente</h2>
+                <p>Hacer moda hoy exige responsabilidad. Nuestras colecciones son pequeñas y controladas, evitando el
+                    exceso del fast fashion y valorando cada recurso utilizado.</p>
+                <p>Cada prenda ALMAR está confeccionada por manos expertas en Colombia, garantizando un precio justo por
+                    un diseño pensado para acompañarte por años.</p>
+                <a href="#journey" class="add-to-cart" style="width: auto; padding: 1rem 2rem;">Explorar Territorios</a>
+            </div>
+            <div class="about-img-stack reveal" style="order: 1;">
+                <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=1200" class="img-large"
+                    alt="Producción Local">
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="assets/logo.png" alt="ALMAR Logo" style="height: 150px; margin: -40px 0 -10px -20px; filter: grayscale(1) invert(1) brightness(2); mix-blend-mode: screen;">
+                <p style="opacity: 0.6; max-width: 300px;">Beachwear colombiano con personalización total. Del mar, para ti.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#recomendador">Tu Estilo</a></li>
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#journey">Costa</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Social</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 ALMAR. Del mar, para ti. Hecho en Colombia.
+        </div>
+    </footer>
+
+    <!-- Cart Overlay & Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <h3 style="letter-spacing: 3px; font-weight: 400; font-size: 1.5rem; margin-bottom: 3rem;">TU CARRITO</h3>
+        <div id="cartItems" style="flex-grow: 1; overflow-y: auto;"></div>
+        <div style="padding-top: 2rem; border-top: 1px solid #eee; flex-shrink: 0;">
+            <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 2rem;">
+                <span>TOTAL:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="add-to-cart" style="background: var(--navy); color: white; padding: 1.5rem;"
+                onclick="window.location.href='checkout.html'">FINALIZAR COMPRA</button>
+        </div>
+    </div>
+
+    <!-- Blog Modal (fuera del cart-drawer) -->
+    <div class="blog-modal" id="blogModal">
+        <span class="blog-close" onclick="closeBlog()">&times;</span>
+        <div class="blog-content" id="blogContent"></div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/573103042008?text=Hola,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20productos%20ALMAR." class="floating-wa" target="_blank" rel="noopener noreferrer">
+        <svg fill="white" width="34" height="34" viewBox="0 0 24 24">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412s-1.239 6.164-3.485 8.412c-2.245 2.246-5.231 3.487-8.411 3.487-.001 0-.001 0 0 0-2.001 0-3.967-.512-5.739-1.483l-6.255 1.639zm6.103-3.743c1.501.887 3.41 1.392 5.251 1.391 5.303 0 9.626-4.322 9.629-9.625.002-5.304-4.322-9.627-9.626-9.627-2.569 0-4.982 1.001-6.796 2.815-1.815 1.815-2.813 4.226-2.815 6.796-.002 1.813.511 3.583 1.481 5.122l.117.184-.983 3.591 3.678-.963.177.105zm10.516-6.757c-.252-.127-1.491-.735-1.722-.819-.232-.085-.4-.127-.568.127-.168.252-.649.818-.795.987-.148.169-.295.189-.547.064-.252-.127-1.063-.392-2.025-1.252-.749-.668-1.254-1.493-1.401-1.747-.148-.252-.016-.389.111-.515.113-.114.252-.295.378-.442.127-.148.169-.252.253-.421.084-.169.042-.316-.021-.442-.063-.127-.568-1.37-.779-1.876-.205-.5-.42-.43-.568-.437-.147-.007-.315-.008-.483-.008s-.442.063-.673.316c-.232.252-.884.865-.884 2.11 0 1.245.905 2.446 1.032 2.615.127.169 1.781 2.72 4.315 3.813.603.26 1.074.415 1.44.531.605.192 1.157.165 1.593.1c.486-.073 1.491-.611 1.699-.545.21-.067.21-.548.147-.674-.064-.126-.231-.202-.483-.329z" />
+        </svg>
+    </a>
+
+    <script>
+        // ==============================================
+        // PRODUCTOS — 4 existentes + 3 nuevos exclusivos
+        // ==============================================
+        const products = [
+            {
+                id: 1,
+                name: "Shirt Lino 'Nube Blanca'",
+                price: 80000,
+                img: "assets/shirt_white.png",
+                desc: "Lino premium en blanco puro. Maxima frescura para el dia.",
+                vibe: "relajado",
+                ocasion: "playa",
+                nuevo: false
+            },
+            {
+                id: 2,
+                name: "Navy 'Deep Ocean'",
+                price: 80000,
+                img: "assets/shirt_navy.png",
+                desc: "Azul profundo con corte estructurado. Elegancia costera.",
+                vibe: "elegante",
+                ocasion: "cena",
+                nuevo: false
+            },
+            {
+                id: 3,
+                name: "Tropical 'Palma Real'",
+                price: 85000,
+                img: "assets/shirt_tropical.png",
+                desc: "Estampado tropical vibrante. La fiesta empieza contigo.",
+                vibe: "tropical",
+                ocasion: "playa",
+                nuevo: false
+            },
+            {
+                id: 4,
+                name: "Coral 'Caribbean Sunset'",
+                price: 85000,
+                img: "assets/shirt_coral.png",
+                desc: "El color del atardecer en cada hilo. Energia y movimiento.",
+                vibe: "aventurero",
+                ocasion: "cena",
+                nuevo: false
+            },
+            // Nuevos — no publicados en catalogo principal
+            {
+                id: 5,
+                name: "Lino Rayas 'Mar Abierto'",
+                price: 80000,
+                img: "https://plus.unsplash.com/premium_photo-1770631651474-b167925877f6?q=80&w=600&auto=format&fit=crop",
+                desc: "Rayas clasicas navy y blanco sobre lino ligero. Para el viajero con estilo.",
+                vibe: "elegante",
+                ocasion: "viaje",
+                nuevo: true
+            },
+            {
+                id: 6,
+                name: "Floral 'Jardin Costero'",
+                price: 85000,
+                img: "https://images.unsplash.com/photo-1576582839652-2f952f042952?q=80&w=600&auto=format&fit=crop",
+                desc: "Botanico tropical en tonos calidos. La selva costera hecha camisa.",
+                vibe: "tropical",
+                ocasion: "viaje",
+                nuevo: true
+            },
+            {
+                id: 7,
+                name: "Pastel 'Hora Dorada'",
+                price: 80000,
+                img: "https://images.unsplash.com/photo-1763293203882-ce3ba78b54d7?q=80&w=600&auto=format&fit=crop",
+                desc: "Tonos durazno y arena. La camisa del atardecer perfecto.",
+                vibe: "relajado",
+                ocasion: "casual",
+                nuevo: true
+            },
+            {
+                id: 8,
+                name: "Camisa 'Mar y Peces'",
+                price: 85000,
+                img: "assets/CARIBE_IA1.png",
+                desc: "Estampado clásico en tonos azules. Ideal para la brisa.",
+                vibe: "relajado",
+                ocasion: "playa",
+                nuevo: false
+            },
+            {
+                id: 9,
+                name: "Camisa 'Noche Tropical'",
+                price: 85000,
+                img: "assets/pacifica_ia.png",
+                desc: "Diseño tropical de hojas para atardeceres y noches.",
+                vibe: "elegante",
+                ocasion: "cena",
+                nuevo: false
+            },
+            {
+                id: 10,
+                name: "Camisa 'Azul Profundo'",
+                price: 85000,
+                img: "assets/pacifico_IA.png",
+                desc: "Camisa oscura y elegante con bordado distintivo.",
+                vibe: "tropical",
+                ocasion: "playa",
+                nuevo: true
+            },
+            {
+                id: 11,
+                name: "Camisa 'Selva Profunda'",
+                price: 85000,
+                img: "https://images.unsplash.com/photo-1776435303041-6aa933ddfacc?q=80&w=600&auto=format&fit=crop",
+                desc: "Estampado botanico oscuro en verde militar y negro.",
+                vibe: "aventurero",
+                ocasion: "viaje",
+                nuevo: true
+            },
+            {
+                id: 12,
+                name: "Lino 'Asfalto Volcanico'",
+                price: 80000,
+                img: "https://images.unsplash.com/photo-1759495382228-daa62a3ec079?q=80&w=600&auto=format&fit=crop",
+                desc: "Textura minimalista gris oscuro inspirada en la arena de Nuqui.",
+                vibe: "elegante",
+                ocasion: "cena",
+                nuevo: true
+            },
+            {
+                id: 13,
+                name: "Sombra Tropical",
+                price: 85000,
+                img: "https://images.unsplash.com/photo-1777798292155-b8b10a9229c7?q=80&w=600&auto=format&fit=crop",
+                desc: "Rayas sutiles en tonos azabache y grafito.",
+                vibe: "relajado",
+                ocasion: "playa",
+                nuevo: true
+            },
+            {
+                id: 14,
+                name: "Guayabera 'Brisa Pura'",
+                price: 85000,
+                img: "https://images.unsplash.com/photo-1713881587420-113c1c43e28a?q=80&w=600&auto=format&fit=crop",
+                desc: "Lino 100% blanco premium, maxima frescura.",
+                vibe: "elegante",
+                ocasion: "playa",
+                nuevo: true
+            },
+            {
+                id: 15,
+                name: "Rayas 'Nauta'",
+                price: 85000,
+                img: "https://images.unsplash.com/photo-1778500409607-333a0914576e?q=80&w=600&auto=format&fit=crop",
+                desc: "Estilo clasico marinero en azul cielo y blanco.",
+                vibe: "relajado",
+                ocasion: "casual",
+                nuevo: true
+            },
+            {
+                id: 16,
+                name: "Coral 'Joy'",
+                price: 85000,
+                img: "https://images.unsplash.com/photo-1730206377577-8d086a6d733c?q=80&w=600&auto=format&fit=crop",
+                desc: "Estampado de corales en tonos calidos y vibrantes.",
+                vibe: "tropical",
+                ocasion: "playa",
+                nuevo: true
+            }
+        ];
+
+        // Carrito persistente
+        let cart = JSON.parse(localStorage.getItem('almarCart') || '[]');
+
+        // ==============================================
+        // CATALOGO — solo muestra los primeros 4
+        // ==============================================
+        function displayProducts() {
+            const list = document.getElementById('productList');
+            list.innerHTML = products.filter(p => !p.nuevo).map(p => `
+                <div class="product-card reveal">
+                    <div class="product-image-container">
+                        <img src="${p.img}" class="product-image" alt="${p.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p>$${p.price.toLocaleString()}</p>
+                        <button class="add-to-cart" onclick="addToCart(${p.id})">Añadir al Carrito</button>
+                    </div>
+                </div>
+            `).join('');
+            reveal();
+        }
+
+        // ==============================================
+        // CARRITO
+        // ==============================================
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('active');
+            document.getElementById('cartOverlay').classList.toggle('active');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existingIdx = cart.findIndex(item => item.id === id && (item.talla === 'M' || !item.talla));
+            if (existingIdx > -1) {
+                cart[existingIdx].cantidad = (cart[existingIdx].cantidad || 1) + 1;
+            } else {
+                cart.push({ ...product, talla: 'M', cantidad: 1 });
+            }
+            localStorage.setItem('almarCart', JSON.stringify(cart));
+            updateCart();
+            toggleCart();
+        }
+
+        function updateCart() {
+            const list = document.getElementById('cartItems');
+            const total = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="opacity:0.5; text-align:center; margin-top:2rem;">El carrito esta vacio.</p>';
+                total.innerText = "$0";
+                return;
+            }
+
+            list.innerHTML = cart.map((item, idx) => `
+                <div style="display:flex; gap:1.5rem; margin-bottom:2rem; align-items:flex-start;">
+                    <img src="${item.img}" style="width:80px; height:100px; object-fit:cover; border-radius:2px;">
+                    <div style="flex-grow:1;">
+                        <h4 style="font-size:0.8rem; letter-spacing:1px; margin-bottom:0.5rem;">${item.name}</h4>
+                        <div style="font-weight:700; color:var(--coral);">$${item.price.toLocaleString()}</div>
+                        <div style="display:flex; gap:1rem; align-items:center; margin-top:0.5rem;">
+                            <select onchange="updateTalla(${idx}, this.value)" style="padding:0.3rem; border:1px solid #ddd; font-size:0.8rem; outline:none;">
+                                <option value="S" ${item.talla === 'S' ? 'selected' : ''}>S</option>
+                                <option value="M" ${item.talla === 'M' || !item.talla ? 'selected' : ''}>M</option>
+                                <option value="L" ${item.talla === 'L' ? 'selected' : ''}>L</option>
+                                <option value="XL" ${item.talla === 'XL' ? 'selected' : ''}>XL</option>
+                            </select>
+                            <input type="number" min="1" value="${item.cantidad || 1}" onchange="updateCantidad(${idx}, this.value)" style="width:50px; padding:0.3rem; border:1px solid #ddd; font-size:0.8rem; outline:none;">
+                        </div>
+                        <span style="font-size:0.7rem; cursor:pointer; opacity:0.45; margin-top:0.8rem; display:inline-block;"
+                              onclick="removeItem(${idx})">Eliminar</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const sum = cart.reduce((s, i) => s + (i.price * (i.cantidad || 1)), 0);
+            total.innerText = `$${sum.toLocaleString()}`;
+        }
+
+        function updateTalla(idx, val) {
+            cart[idx].talla = val;
+            localStorage.setItem('almarCart', JSON.stringify(cart));
+        }
+
+        function updateCantidad(idx, val) {
+            cart[idx].cantidad = parseInt(val) || 1;
+            localStorage.setItem('almarCart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            localStorage.setItem('almarCart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        // ==============================================
+        // RECOMENDADOR IA
+        // ==============================================
+        let answers = { q1: null, q2: null };
+
+        function selectOption(btn) {
+            const q = btn.dataset.q;
+            document.querySelectorAll(`.option-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            answers[`q${q}`] = btn.dataset.v;
+
+            if (answers.q1 && answers.q2) {
+                document.getElementById('discoverBtn').classList.add('ready');
+            }
+        }
+
+        function getRecommendation() {
+            if (!answers.q1 || !answers.q2) return;
+
+            // Mapa de combinaciones → ID de producto
+            const map = {
+                'relajado-playa': 1,
+                'relajado-cena': 2,
+                'relajado-viaje': 7,
+                'relajado-casual': 7,
+                'elegante-playa': 5,
+                'elegante-cena': 2,
+                'elegante-viaje': 5,
+                'elegante-casual': 2,
+                'tropical-playa': 3,
+                'tropical-cena': 4,
+                'tropical-viaje': 6,
+                'tropical-casual': 3,
+                'aventurero-playa': 4,
+                'aventurero-cena': 6,
+                'aventurero-viaje': 6,
+                'aventurero-casual': 7,
+            };
+
+            const key = `${answers.q1}-${answers.q2}`;
+            const productId = map[key] || 1;
+            const p = products.find(prod => prod.id === productId);
+
+            const badgeText = p.nuevo ? 'Exclusivo — No publicado' : 'Coleccion Principal';
+            const resultEl = document.getElementById('recommenderResult');
+
+            resultEl.innerHTML = `
+                <div class="result-card">
+                    <img src="${p.img}" alt="${p.name}">
+                    <div class="result-info">
+                        <h4>Nuestra Guía Sugiere</h4>
+                        <h3>${p.name}</h3>
+                        <span class="result-badge">${badgeText}</span>
+                        <p class="result-desc">${p.desc}</p>
+                        <p class="result-desc" style="margin-top: 0.5rem; font-size: 0.85rem;">
+                            Seleccionada para tu vibe <strong>${answers.q1}</strong>
+                            en ocasion <strong>${answers.q2}</strong>.
+                        </p>
+                        <div class="result-price">$${p.price.toLocaleString()} COP</div>
+                        <div class="result-actions">
+                            <button class="add-to-cart"
+                                style="width:auto; padding:1rem 2rem; margin-top:0;"
+                                onclick="addToCart(${p.id})">Anadir al Carrito</button>
+                            <button class="retry-btn" onclick="resetRecommender()">Intentar de Nuevo</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            resultEl.classList.add('active');
+            document.getElementById('recommenderQuestions').style.display = 'none';
+            resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetRecommender() {
+            answers = { q1: null, q2: null };
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('discoverBtn').classList.remove('ready');
+            document.getElementById('recommenderResult').classList.remove('active');
+            document.getElementById('recommenderQuestions').style.display = 'block';
+        }
+
+        // ==============================================
+        // MENU MOVIL
+        // ==============================================
+        function toggleMobileMenu() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // ==============================================
+        // SCROLL REVEAL & HEADER
+        // ==============================================
+        function reveal() {
+            document.querySelectorAll(".reveal").forEach(r => {
+                if (r.getBoundingClientRect().top < window.innerHeight - 100) {
+                    r.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("scroll", () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 100);
+        });
+
+        // ==============================================
+        // BLOG
+        // ==============================================
+        const blogData = {
+            pacifico: {
+                title: "Territorio Pacífico",
+                img: "https://images.unsplash.com/photo-1615665599408-43a6bf2d2d21?q=80&w=1200&auto=format&fit=crop",
+                text: "Inspiración nacida en la espesura del Chocó y la fuerza de Nuquí. Colores que evocan la selva húmeda fundiéndose con el mar y linos oscuros como nuestras arenas volcánicas verdaderas.",
+                beaches: [
+                    {
+                        name: "Playa Guachalito, Nuquí",
+                        img: "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=600",
+                        curiosidad: "Sus arenas son oscuras debido a su origen volcánico. Es un lugar privilegiado para el avistamiento de ballenas jorobadas."
+                    },
+                    {
+                        name: "Bahía Solano",
+                        img: "https://images.unsplash.com/photo-1577002016541-697920dc70ba?q=80&w=600",
+                        curiosidad: "Conocida como 'El parque de las ballenas', combina la inmensidad del océano Pacífico con una de las selvas más húmedas y biodiversas del planeta."
+                    }
+                ],
+                gallery: [
+                    "assets/pacifica.png",
+                    "assets/pacifica_ia.png",
+                    "assets/pacifico_IA.png"
+                ]
+            },
+            caribe: {
+                title: "Territorio Caribe",
+                img: "https://images.unsplash.com/photo-1514130667032-770bbfe7b7b2?q=80&w=1200&auto=format&fit=crop",
+                text: "La frescura de la brisa constante del Parque Tayrona y San Andrés. Siluetas relajadas y tonos diseñados para vivir en libertad, resistir el sol infinito y entender el clima tropical.",
+                beaches: [
+                    {
+                        name: "Cabo San Juan, Tayrona",
+                        img: "assets/cabo_san_juan.png",
+                        curiosidad: "Las enormes rocas distribuidas por sus costas se consideran puntos de conexión energética por los habitantes indígenas de la Sierra."
+                    },
+                    {
+                        name: "Spratt Bight, San Andrés",
+                        img: "assets/spratt_bight.png",
+                        curiosidad: "Su mar es famoso a nivel mundial por revelar hasta 7 colores diferentes dependiendo de la profundidad y los corales."
+                    }
+                ],
+                gallery: [
+                    "assets/caribe.png",
+                    "assets/caribe2.png",
+                    "assets/CARIBE_IA1.png",
+                    "assets/pacifica_ia.png"
+                ]
+            }
+        };
+
+        function openBlog(region) {
+            const data = blogData[region];
+            document.getElementById('blogContent').innerHTML = `
+                <div class="blog-hero" style="background-image: url('${data.img}')"></div>
+                <div class="blog-body">
+                    <h2>${data.title}</h2>
+                    <p>${data.text}</p>
+                    <h3 style="margin:3rem 0 1.5rem; text-transform:uppercase; letter-spacing:2px; font-size:1rem;">Playas Icónicas y Curiosidades:</h3>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:2rem; margin-top:2rem;">
+                        ${data.beaches.map(beach => `
+                                <div style="background:var(--light-blue); padding:1.5rem; border-radius:5px; display:flex; flex-direction:column;">
+                                    <img src="${beach.img}" style="width:100%; height:200px; object-fit:cover; object-position:center; border-radius:3px; margin-bottom:1.5rem;">
+                                    <h4 style="margin-bottom:0.8rem; color:var(--navy); font-size:1.1rem;">${beach.name}</h4>
+                                    <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                        <span style="font-size:1.2rem;">💡</span>
+                                        <p style="font-size:0.9rem; color:#555; line-height:1.5; margin:0;"><strong>Dato curioso:</strong> ${beach.curiosidad}</p>
+                                    </div>
+                                </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('blogModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBlog() {
+            document.getElementById('blogModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Init
+        displayProducts();
+        updateCart();
+    </script>
+
+</body>
+
+</html>
